@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch Party Sync</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Real-time sync · Slow networks</p>
+      <h1>Watch Party Sync</h1>
+      <p class="intro">One host, two viewers. Make the network slow or lossy and watch the viewers keep up. The network is simulated in this page.</p>
+    </header>
+
+    <section class="panel host">
+      <h2>Host</h2>
+      <canvas id="host-screen" width="640" height="300" role="img" aria-label="Host screen"></canvas>
+      <div class="controls">
+        <button id="play" type="button">Pause</button>
+        <button id="back" type="button" class="ghost">-10 s</button>
+        <button id="forward" type="button" class="ghost">+10 s</button>
+        <input id="scrub" type="range" min="0" max="120000" step="100" value="0" aria-label="Move through the film">
+      </div>
+    </section>
+
+    <div class="viewers" id="viewers"></div>
+
+    <section class="panel network">
+      <h2>Network</h2>
+      <label>Delay <b id="delay-value"></b><input id="delay" type="range" min="0" max="1500" step="50" value="400"></label>
+      <label>Unevenness <b id="jitter-value"></b><input id="jitter" type="range" min="0" max="1000" step="50" value="200"></label>
+      <label>Lost messages <b id="loss-value"></b><input id="loss" type="range" min="0" max="80" step="5" value="10"></label>
+      <label class="check"><input type="checkbox" id="compensate" checked> Make up for delay</label>
+    </section>
+  </main>
+
+  <script src="sync.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
